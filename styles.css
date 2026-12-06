@@ -1636,6 +1636,61 @@ code {
   gap: 12px;
 }
 
+.connect-email-row {
+  margin-top: 22px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 10px 8px 16px;
+  border-radius: var(--radius-full);
+  background: var(--bg-pill);
+  border: 1px solid var(--border);
+  max-width: 100%;
+}
+
+.connect-email-text {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--text);
+  word-break: break-all;
+  transition: color 0.2s ease;
+}
+
+.connect-email-text:hover {
+  color: var(--accent-cyan);
+}
+
+.copy-email-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.copy-email-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.copy-email-btn:hover {
+  color: var(--text);
+  border-color: var(--accent-cyan);
+}
+
+.copy-email-btn.copied {
+  color: var(--accent-emerald);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
 .site-footer {
   border-top: 1px solid var(--border);
   padding: 26px 0;

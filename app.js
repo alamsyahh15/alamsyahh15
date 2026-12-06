@@ -260,6 +260,48 @@
       });
   });
 
+  // 10. Copy Email Button in Let's Connect
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  const copyEmailLabel = document.getElementById('copyEmailLabel');
+
+  if (copyEmailBtn) {
+    let resetTimer = null;
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = copyEmailBtn.getAttribute('data-email') || '';
+      if (!email) return;
+
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(email);
+        ok = true;
+      } catch {
+        const tmp = document.createElement('textarea');
+        tmp.value = email;
+        tmp.setAttribute('readonly', '');
+        tmp.style.position = 'fixed';
+        tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.select();
+        try {
+          ok = document.execCommand('copy');
+        } catch {
+          ok = false;
+        }
+        document.body.removeChild(tmp);
+      }
+
+      if (ok && copyEmailLabel) {
+        copyEmailBtn.classList.add('copied');
+        copyEmailLabel.textContent = 'Copied!';
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          copyEmailBtn.classList.remove('copied');
+          copyEmailLabel.textContent = 'Copy email';
+        }, 2000);
+      }
+    });
+  }
+
   // Close overlays on Escape key
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
