@@ -17,11 +17,11 @@ An e-commerce platform specializing in Roblox Robux transactions, built to suppo
 
 #### 2. Nakedpress — Detox Juice E-Commerce
 
-[![Nakedpress](https://img.shields.io/badge/Website-nakedpress.com-2E8B57?style=for-the-badge&logo=googlechrome&logoColor=white)](https://nakedpress.com)
+[![Nakedpress](https://img.shields.io/badge/Website-nakedpress.co-2E8B57?style=for-the-badge&logo=googlechrome&logoColor=white)](https://nakedpress.co)
 
 An e-commerce platform for detox juice products, supported by cross-platform mobile applications to provide a seamless shopping experience.
 
-- Website: [nakedpress.com](https://nakedpress.com)
+- Website: [nakedpress.co](https://nakedpress.co)
 - Android: [Google Play Store](https://play.google.com/store/search?q=nakedpress&c=apps&hl=id)
 - iOS: [Apple App Store](https://apps.apple.com/us/app/nakedpress/id1641445147)
 

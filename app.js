@@ -194,6 +194,72 @@
   closeVideoBtn?.addEventListener('click', closeVideoModal);
   videoBackdrop?.addEventListener('click', closeVideoModal);
 
+  // 9. Live Website Metadata Preview Sync (Open Graph image & favicon via Microlink, cached 24h)
+  const META_CACHE_TTL = 24 * 60 * 60 * 1000;
+  const projectCards = document.querySelectorAll('.project-card[data-preview-url]');
+
+  function applyLiveMetadata(card, meta) {
+    const media = card.querySelector('.preview-media');
+    const img = card.querySelector('.preview-og-img');
+    const favicon = card.querySelector('.site-favicon');
+
+    if (meta.logo && favicon) {
+      favicon.src = meta.logo;
+      favicon.style.display = '';
+    }
+
+    if (meta.image && img && media) {
+      const isSvgLogo = /\.svg(\?|$)/i.test(meta.image);
+      const probe = new Image();
+      probe.onload = () => {
+        img.src = meta.image;
+        if (meta.title) img.alt = meta.title;
+        media.classList.remove('is-fallback');
+        media.classList.toggle('is-logo-mode', isSvgLogo);
+      };
+      probe.src = meta.image;
+    }
+  }
+
+  projectCards.forEach((card) => {
+    const targetUrl = card.getAttribute('data-preview-url');
+    if (!targetUrl) return;
+
+    const cacheKey = `alamsyah-og:${targetUrl}`;
+    try {
+      const cachedRaw = localStorage.getItem(cacheKey);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw);
+        if (cached && Date.now() - cached.ts < META_CACHE_TTL) {
+          applyLiveMetadata(card, cached.data);
+          return;
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+
+    fetch(`https://api.microlink.io/?url=${encodeURIComponent(targetUrl)}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (!json || json.status !== 'success' || !json.data) return;
+        const meta = {
+          title: json.data.title || '',
+          image: json.data.image?.url || '',
+          logo: json.data.logo?.url || '',
+        };
+        applyLiveMetadata(card, meta);
+        try {
+          localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: meta }));
+        } catch {
+          // Ignore storage quota errors
+        }
+      })
+      .catch(() => {
+        // Keep initial preloaded OG image / fallback gracefully
+      });
+  });
+
   // Close overlays on Escape key
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
