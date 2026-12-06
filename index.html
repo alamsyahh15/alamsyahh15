@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alamsyah — Project Manager &amp; Fullstack Developer</title>
+  <meta
+    name="description"
+    content="Portfolio of Alamsyah — Project Manager &amp; Fullstack Developer, Flutter &amp; AI Enthusiast building scalable web, mobile, and AI-driven digital products."
+  />
+  <meta property="og:title" content="Alamsyah — Project Manager &amp; Fullstack Developer" />
+  <meta
+    property="og:description"
+    content="Building digital products, scalable applications, and business-driven technology solutions across web, Flutter mobile, and AI."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#090B10" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('alamsyah-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Subtle ambient background gradients -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Skip link for accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="#top" class="brand" aria-label="Alamsyah Home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-name">Alamsyah<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experiments" class="nav-link">AI Lab</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#skills" class="nav-link">Tech Stack</a>
+        <a href="#insights" class="nav-link">GitHub &amp; Blog</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle color theme"
+          title="Switch light/dark theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#connect" class="btn btn-sm btn-primary nav-cta">Let's Connect</a>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-drawer-header">
+      <span class="brand-name">Navigation</span>
+      <button type="button" class="icon-btn" id="mobileMenuClose" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#projects" class="mobile-nav-link">Featured Projects</a>
+      <a href="#experiments" class="mobile-nav-link">AI &amp; Experiments</a>
+      <a href="#experience" class="mobile-nav-link">Experience &amp; Roles</a>
+      <a href="#skills" class="mobile-nav-link">Tech Stack</a>
+      <a href="#insights" class="mobile-nav-link">GitHub &amp; Blog</a>
+      <a href="#connect" class="mobile-nav-link mobile-nav-cta">Let's Connect</a>
+    </nav>
+    <div class="mobile-drawer-footer">
+      <a href="https://github.com/alamsyahh15" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub</a>
+      <a href="https://medium.com/@alamsyah15/" target="_blank" rel="noopener noreferrer" class="social-pill">Medium</a>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Hola, I'm Alamsyah 👋</span>
+          </div>
+
+          <h1 class="hero-title reveal" data-delay="80">
+            Building scalable <span class="text-gradient">digital products</span> from architecture to launch.
+          </h1>
+
+          <p class="hero-role reveal" data-delay="140">
+            <span class="role-chip">Project Manager</span>
+            <span class="role-sep" aria-hidden="true">/</span>
+            <span class="role-chip">Fullstack Developer</span>
+            <span class="role-sep" aria-hidden="true">/</span>
+            <span class="role-chip accent">Flutter &amp; AI Enthusiast</span>
+          </p>
+
+          <p class="hero-bio reveal" data-delay="200">
+            I'm a developer passionate about building digital products, scalable applications, and business-driven technology solutions. I enjoy working across the entire product development lifecycle — from planning and system architecture to development and deployment.
+          </p>
+
+          <div class="hero-actions reveal" data-delay="260">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#connect" class="btn btn-secondary">Let's Collaborate</a>
+          </div>
+
+          <div class="hero-socials reveal" data-delay="320">
+            <a href="https://github.com/alamsyahh15" target="_blank" rel="noopener noreferrer" class="social-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+              </svg>
+              <span>github.com/alamsyahh15</span>
+            </a>
+            <a href="https://medium.com/@alamsyah15/" target="_blank" rel="noopener noreferrer" class="social-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/>
+              </svg>
+              <span>medium.com/@alamsyah15</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Model Canvas -->
+        <div class="hero-visual reveal" data-delay="160">
+          <div class="stage-3d" id="stage3d" aria-label="Interactive 3D architectural tech core model">
+            <canvas id="heroCanvas3D"></canvas>
+
+            <!-- Graceful CSS 3D fallback shown only if WebGL fails to initialize -->
+            <div class="fallback-3d" id="fallback3d" hidden aria-hidden="true">
+              <div class="fallback-cube">
+                <div class="cube-face front"></div>
+                <div class="cube-face back"></div>
+                <div class="cube-face right"></div>
+                <div class="cube-face left"></div>
+                <div class="cube-face top"></div>
+                <div class="cube-face bottom"></div>
+              </div>
+            </div>
+
+            <!-- Floating minimalist badges anchored to the 3D viewport -->
+            <div class="stage-pill pill-top-left">
+              <span class="pill-dot indigo"></span>
+              <span>Fullstack Architecture</span>
+            </div>
+            <div class="stage-pill pill-top-right">
+              <span class="pill-dot cyan"></span>
+              <span>Flutter Cross-Platform</span>
+            </div>
+            <div class="stage-pill pill-bottom-left">
+              <span class="pill-dot emerald"></span>
+              <span>AI &amp; Gemini Models</span>
+            </div>
+
+            <div class="stage-controls">
+              <span class="stage-hint">Drag to rotate 3D core</span>
+              <button type="button" class="stage-btn" id="toggle3dSpin" aria-pressed="true" title="Pause or resume rotation">
+                Auto-rotate
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Lifecycle Strip -->
+      <div class="container">
+        <div class="lifecycle-strip reveal" data-delay="220">
+          <div class="lifecycle-item">
+            <span class="lifecycle-num">01</span>
+            <div>
+              <strong>Product Planning</strong>
+              <p>Aligning roadmaps, milestones &amp; business goals</p>
+            </div>
+          </div>
+          <div class="lifecycle-item">
+            <span class="lifecycle-num">02</span>
+            <div>
+              <strong>System Architecture</strong>
+              <p>Scalable APIs, data flows &amp; clean foundations</p>
+            </div>
+          </div>
+          <div class="lifecycle-item">
+            <span class="lifecycle-num">03</span>
+            <div>
+              <strong>Web &amp; Mobile Build</strong>
+              <p>Flutter iOS/Android, React, Node.js &amp; Laravel</p>
+            </div>
+          </div>
+          <div class="lifecycle-item">
+            <span class="lifecycle-num">04</span>
+            <div>
+              <strong>AI &amp; Deployment</strong>
+              <p>Gemini automation &amp; production delivery</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Featured Work</span>
+          <h2 class="section-title">Products shipped to real users</h2>
+          <p class="section-desc">
+            E-commerce platforms and cross-platform mobile experiences crafted for reliability, conversion, and scale.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: MedusaBlox -->
+          <article class="card project-card reveal" data-accent="indigo" data-delay="0">
+            <div class="project-banner banner-medusa" aria-hidden="true">
+              <div class="banner-glow"></div>
+              <div class="banner-mockup">
+                <div class="mockup-bar">
+                  <span></span><span></span><span></span>
+                  <small>medusablox.com</small>
+                </div>
+                <div class="mockup-body">
+                  <div class="mockup-badge">ROBLOX STORE</div>
+                  <div class="mockup-title">Instant Digital Commerce</div>
+                  <div class="mockup-bars">
+                    <span style="width: 78%"></span>
+                    <span style="width: 54%"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="tag tag-indigo">Web E-Commerce</span>
+                <span class="tag">Digital Goods</span>
+              </div>
+              <h3 class="project-title">MedusaBlox — Roblox Store</h3>
+              <p class="project-desc">
+                An e-commerce platform specializing in Roblox Robux transactions, built to support digital product sales and community-driven business operations.
+              </p>
+
+              <div class="project-links">
+                <a href="https://medusablox.com" target="_blank" rel="noopener noreferrer" class="link-chip primary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  </svg>
+                  <span>medusablox.com</span>
+                  <svg class="ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Nakedpress -->
+          <article class="card project-card reveal" data-accent="emerald" data-delay="90">
+            <div class="project-banner banner-nakedpress" aria-hidden="true">
+              <div class="banner-glow"></div>
+              <div class="banner-mockup">
+                <div class="mockup-bar">
+                  <span></span><span></span><span></span>
+                  <small>nakedpress.com</small>
+                </div>
+                <div class="mockup-body">
+                  <div class="mockup-badge">WEB + iOS + ANDROID</div>
+                  <div class="mockup-title">Detox Juice Commerce</div>
+                  <div class="mockup-bars">
+                    <span style="width: 86%"></span>
+                    <span style="width: 62%"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="tag tag-emerald">Web &amp; Mobile</span>
+                <span class="tag">Cross-Platform</span>
+              </div>
+              <h3 class="project-title">Nakedpress — Detox Juice E-Commerce</h3>
+              <p class="project-desc">
+                An e-commerce platform for detox juice products, supported by cross-platform mobile applications to provide a seamless shopping experience.
+              </p>
+
+              <div class="project-links">
+                <a href="https://nakedpress.com" target="_blank" rel="noopener noreferrer" class="link-chip primary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  </svg>
+                  <span>Website</span>
+                </a>
+                <a href="https://play.google.com/store/search?q=nakedpress&c=apps&hl=id" target="_blank" rel="noopener noreferrer" class="link-chip">
+                  <span>Google Play</span>
+                </a>
+                <a href="https://apps.apple.com/us/app/nakedpress/id1641445147" target="_blank" rel="noopener noreferrer" class="link-chip">
+                  <span>App Store</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Minuman.com -->
+          <article class="card project-card reveal" data-accent="amber" data-delay="180">
+            <div class="project-banner banner-minuman" aria-hidden="true">
+              <div class="banner-glow"></div>
+              <div class="banner-mockup">
+                <div class="mockup-bar">
+                  <span></span><span></span><span></span>
+                  <small>minuman.com</small>
+                </div>
+                <div class="mockup-body">
+                  <div class="mockup-badge">WEB + iOS + ANDROID</div>
+                  <div class="mockup-title">Beverage Retail Experience</div>
+                  <div class="mockup-bars">
+                    <span style="width: 82%"></span>
+                    <span style="width: 58%"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="tag tag-amber">Web &amp; Mobile</span>
+                <span class="tag">E-Commerce</span>
+              </div>
+              <h3 class="project-title">Minuman.com — Beverage E-Commerce</h3>
+              <p class="project-desc">
+                An e-commerce platform focused on beverage products, providing web and cross-platform mobile application experiences.
+              </p>
+
+              <div class="project-links">
+                <a href="https://minuman.com" target="_blank" rel="noopener noreferrer" class="link-chip primary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  </svg>
+                  <span>Website</span>
+                </a>
+                <a href="https://play.google.com/store/search?q=minuman.com&c=apps&hl=id" target="_blank" rel="noopener noreferrer" class="link-chip">
+                  <span>Google Play</span>
+                </a>
+                <a href="https://apps.apple.com/us/app/minuman-com/id6450899803" target="_blank" rel="noopener noreferrer" class="link-chip">
+                  <span>App Store</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI & Development Experiments Section -->
+    <section class="section" id="experiments">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">AI &amp; Development Experiments</span>
+          <h2 class="section-title">Exploring practical AI integration</h2>
+        </div>
+
+        <div class="card experiment-card reveal" data-delay="80">
+          <div class="experiment-info">
+            <div class="project-meta">
+              <span class="tag tag-cyan">Google Gemini</span>
+              <span class="tag tag-indigo">Discord Bot</span>
+              <span class="tag">AI Automation</span>
+            </div>
+            <h3 class="experiment-title">AI Chatbot Optimization — Gemini Model + Discord</h3>
+            <p class="experiment-desc">
+              An AI-powered Discord chatbot experiment focused on optimizing chatbot interactions, response quality, and conversational workflows using Google's Gemini model.
+            </p>
+            <div class="experiment-actions">
+              <button type="button" class="btn btn-primary" id="openVideoModal">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                <span>Play Demo Preview</span>
+              </button>
+              <a href="https://youtu.be/8cgXI85lH3w" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <span>Watch on YouTube</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <button type="button" class="experiment-preview" id="previewVideoTrigger" aria-label="Play AI Chatbot Optimization demo video">
+            <img
+              src="https://img.youtube.com/vi/8cgXI85lH3w/hqdefault.jpg"
+              alt="AI Chatbot Optimization with Gemini Model and Discord demo thumbnail"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            />
+            <div class="video-overlay">
+              <span class="play-ring">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span class="video-label">Watch Demo Video</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Professional Experience & Roles -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Experience &amp; Roles</span>
+          <h2 class="section-title">Where I build and collaborate</h2>
+          <p class="section-desc">
+            Hands-on roles spanning UI systems, mobile engineering partnerships, and independent fullstack delivery.
+          </p>
+        </div>
+
+        <div class="experience-list">
+          <article class="card exp-item reveal" data-delay="0">
+            <div class="exp-badge">01</div>
+            <div class="exp-body">
+              <div class="exp-head">
+                <h3>Team Member</h3>
+                <a href="https://www.nucleus-ui.com/" target="_blank" rel="noopener noreferrer" class="exp-org">
+                  Nucleus UI
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+              </div>
+              <p>Building with Nucleus UI — contributing to modern design systems, reusable component architecture, and developer-friendly product tooling.</p>
+            </div>
+          </article>
+
+          <article class="card exp-item reveal" data-delay="90">
+            <div class="exp-badge">02</div>
+            <div class="exp-body">
+              <div class="exp-head">
+                <h3>Partnership Mobile Engineer</h3>
+                <a href="https://studioalva.co/" target="_blank" rel="noopener noreferrer" class="exp-org">
+                  Studioalva
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+              </div>
+              <p>Collaborating on cross-platform mobile products with Studioalva — engineering responsive, scalable Android and iOS experiences.</p>
+            </div>
+          </article>
+
+          <article class="card exp-item reveal" data-delay="180">
+            <div class="exp-badge">03</div>
+            <div class="exp-body">
+              <div class="exp-head">
+                <h3>Fullstack Developer</h3>
+                <span class="exp-org static">Freelance</span>
+              </div>
+              <p>Partnering with businesses and founders to plan, architect, build, and deploy end-to-end web, mobile, and e-commerce solutions.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technologies & Playground -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Technologies &amp; Playground</span>
+          <h2 class="section-title">Tools I work with every day</h2>
+          <p class="section-desc">
+            A balanced stack across mobile, frontend, backend, and AI-driven product leadership.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="card skill-card reveal" data-delay="0">
+            <div class="skill-icon icon-cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+                <path d="M12 18h.01"></path>
+              </svg>
+            </div>
+            <h3>Mobile Development</h3>
+            <p class="skill-sub">Cross-platform &amp; native Android apps built for smooth UX.</p>
+            <div class="skill-pills">
+              <span class="skill-pill">Flutter (Android &amp; iOS)</span>
+              <span class="skill-pill">Kotlin</span>
+            </div>
+          </div>
+
+          <div class="card skill-card reveal" data-delay="70">
+            <div class="skill-icon icon-indigo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>Frontend Development</h3>
+            <p class="skill-sub">Component-driven interfaces with strong typing and speed.</p>
+            <div class="skill-pills">
+              <span class="skill-pill">React.js</span>
+              <span class="skill-pill">TypeScript</span>
+            </div>
+          </div>
+
+          <div class="card skill-card reveal" data-delay="140">
+            <div class="skill-icon icon-emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="7" rx="2"></rect>
+                <rect x="2" y="14" width="20" height="7" rx="2"></rect>
+                <path d="M6 6.5h.01M6 17.5h.01"></path>
+              </svg>
+            </div>
+            <h3>Backend Development</h3>
+            <p class="skill-sub">Reliable APIs, business logic, and scalable server foundations.</p>
+            <div class="skill-pills">
+              <span class="skill-pill">Node.js</span>
+              <span class="skill-pill">Laravel</span>
+              <span class="skill-pill">CodeIgniter</span>
+            </div>
+          </div>
+
+          <div class="card skill-card reveal" data-delay="210">
+            <div class="skill-icon icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"></path>
+                <path d="M6 10v2a6 6 0 0 0 12 0v-2"></path>
+                <path d="M12 18v4M8 22h8"></path>
+              </svg>
+            </div>
+            <h3>Interests &amp; Leadership</h3>
+            <p class="skill-sub">Bridging engineering execution with product strategy and AI.</p>
+            <div class="skill-pills">
+              <span class="skill-pill">Artificial Intelligence</span>
+              <span class="skill-pill">AI Integration &amp; Automation</span>
+              <span class="skill-pill">Product Development</span>
+              <span class="skill-pill">Project Management</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GitHub Statistics & Blog -->
+    <section class="section" id="insights">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Open Source &amp; Writing</span>
+          <h2 class="section-title">GitHub activity &amp; technical articles</h2>
+        </div>
+
+        <div class="insights-grid">
+          <!-- GitHub Stats Card -->
+          <div class="card stats-card reveal" data-delay="0">
+            <div class="card-top-row">
+              <div>
+                <h3>GitHub Statistics</h3>
+                <p>Live contribution metrics for <code>@alamsyahh15</code></p>
+              </div>
+              <a href="https://github.com/alamsyahh15" target="_blank" rel="noopener noreferrer" class="link-chip">
+                <span>View Profile</span>
+                <svg class="ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+
+            <div class="github-embeds">
+              <a href="https://github.com/alamsyahh15" target="_blank" rel="noopener noreferrer" class="embed-frame">
+                <img
+                  src="https://github-contribution-stats.vercel.app/api/?username=alamsyahh15"
+                  alt="Alamsyah GitHub Contribution Stats"
+                  loading="lazy"
+                  onload="this.parentElement.classList.add('loaded')"
+                  onerror="this.parentElement.classList.add('fallback-active')"
+                />
+                <div class="embed-fallback">
+                  <strong>GitHub Contribution Stats</strong>
+                  <span>Open github.com/alamsyahh15 to inspect latest commits &amp; repositories →</span>
+                </div>
+              </a>
+
+              <a href="https://github.com/alamsyahh15" target="_blank" rel="noopener noreferrer" class="embed-frame">
+                <img
+                  src="https://github-readme-streak-stats.herokuapp.com/?user=alamsyahh15&theme=tokyonight&hide_border=true&background=00000000"
+                  alt="Alamsyah GitHub Streak Stats"
+                  loading="lazy"
+                  onload="this.parentElement.classList.add('loaded')"
+                  onerror="this.parentElement.classList.add('fallback-active')"
+                />
+                <div class="embed-fallback">
+                  <strong>GitHub Commit Streak</strong>
+                  <span>View contribution streak directly on GitHub →</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Blog Card -->
+          <div class="card blog-card reveal" data-delay="120">
+            <div class="blog-badge">Writing &amp; Notes</div>
+            <h3>My Blog on Medium</h3>
+            <p>
+              I write about software engineering, Flutter mobile development, project management workflows, and practical AI experiments.
+            </p>
+            <div class="blog-topics">
+              <span>#Flutter</span>
+              <span>#Fullstack</span>
+              <span>#AI</span>
+              <span>#Product</span>
+            </div>
+            <a href="https://medium.com/@alamsyah15/" target="_blank" rel="noopener noreferrer" class="btn btn-primary blog-cta">
+              <span>Read Articles on Medium</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Let's Connect CTA -->
+    <section class="section section-connect" id="connect">
+      <div class="container">
+        <div class="card connect-card reveal">
+          <span class="section-kicker">Let's Connect</span>
+          <h2 class="connect-title">Have a product or idea worth building?</h2>
+          <p class="connect-desc">
+            I'm always open to collaborating on interesting projects, exploring new technologies, and building meaningful digital products.
+          </p>
+          <div class="connect-actions">
+            <a href="https://github.com/alamsyahh15" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+              </svg>
+              <span>Connect on GitHub</span>
+            </a>
+            <a href="https://medium.com/@alamsyah15/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <span>Follow on Medium</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        © <span id="currentYear">2026</span> Alamsyah — Built for GitHub Pages.
+      </p>
+      <a href="#top" class="back-to-top" aria-label="Back to top">
+        <span>Back to top</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Demo Video Lightbox Modal -->
+  <div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" hidden>
+    <div class="modal-backdrop" id="videoModalBackdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="videoModalTitle">AI Chatbot Optimization — Gemini + Discord Demo</h3>
+        <button type="button" class="icon-btn" id="closeVideoModal" aria-label="Close video dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-video-wrap">
+        <iframe
+          id="youtubeFrame"
+          title="AI Chatbot Optimization — Gemini Model + Discord"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="scene3d.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
