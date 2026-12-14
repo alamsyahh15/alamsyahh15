@@ -1135,10 +1135,35 @@ code {
   background: rgba(34, 211, 238, 0.12);
 }
 
+.tag-maintained {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #34d399;
+  border-color: rgba(16, 185, 129, 0.38);
+  background: rgba(16, 185, 129, 0.12);
+  font-weight: 500;
+}
+
+.tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+  animation: pulseDot 2.2s infinite;
+  flex-shrink: 0;
+}
+
 [data-theme='light'] .tag-indigo { color: #4338ca; }
 [data-theme='light'] .tag-emerald { color: #047857; }
 [data-theme='light'] .tag-amber { color: #b45309; }
 [data-theme='light'] .tag-cyan { color: #0e7490; }
+[data-theme='light'] .tag-maintained {
+  color: #047857;
+  border-color: rgba(5, 150, 105, 0.32);
+  background: rgba(16, 185, 129, 0.1);
+}
 
 .project-title {
   font-family: var(--font-display);
