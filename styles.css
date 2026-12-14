@@ -1138,7 +1138,7 @@ code {
 .tag-maintained {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   color: #34d399;
   border-color: rgba(16, 185, 129, 0.38);
   background: rgba(16, 185, 129, 0.12);
@@ -1146,11 +1146,14 @@ code {
 }
 
 .tag-dot {
-  width: 6px;
-  height: 6px;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  min-width: 7px;
+  min-height: 7px;
   border-radius: 50%;
-  background: var(--accent-emerald);
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+  background-color: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
   animation: pulseDot 2.2s infinite;
   flex-shrink: 0;
 }
