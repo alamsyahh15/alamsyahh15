@@ -428,6 +428,15 @@ code {
   color: var(--text);
 }
 
+.mobile-nav-cv {
+  margin-top: 6px;
+  text-align: center;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-pill);
+  color: var(--text) !important;
+  font-weight: 600;
+}
+
 .mobile-nav-cta {
   margin-top: 8px;
   text-align: center;
@@ -1864,6 +1873,7 @@ code {
 
 @media (max-width: 768px) {
   .desktop-nav,
+  .nav-cv,
   .nav-cta {
     display: none;
   }

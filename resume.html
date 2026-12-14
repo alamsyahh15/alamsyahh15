@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alamsyah — ATS Resume</title>
+  <meta name="description" content="ATS-friendly Resume of Alamsyah — Project Manager &amp; Fullstack Developer | Flutter &amp; AI Enthusiast" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    /* ATS-Optimized Single-Column Resume Stylesheet
+       Uses clean standard sans-serif fonts, high contrast black-on-white text,
+       and standard section structure for maximum ATS parseability. */
+
+    @page {
+      size: A4;
+      margin: 11mm 14mm 11mm 14mm;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 9.3pt;
+      line-height: 1.38;
+      color: #111827;
+      background: #f1f5f9;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen-only toolbar (hidden in print & PDF export) */
+    .toolbar {
+      max-width: 210mm;
+      margin: 18px auto 12px;
+      padding: 12px 18px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toolbar-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+      font-family: inherit;
+    }
+
+    .tb-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .tb-btn.primary {
+      background: #4f46e5;
+      border-color: #6366f1;
+      color: #ffffff;
+    }
+
+    .tb-btn.primary:hover {
+      background: #4338ca;
+    }
+
+    /* Resume Sheet */
+    .resume-page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 28px;
+      padding: 13mm 15mm;
+      background: #ffffff;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+      border-radius: 4px;
+    }
+
+    /* Header */
+    .resume-header {
+      text-align: left;
+      border-bottom: 1.5px solid #111827;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .resume-name {
+      font-size: 19pt;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #000000;
+      line-height: 1.12;
+      margin-bottom: 3px;
+    }
+
+    .resume-headline {
+      font-size: 10.2pt;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 5px;
+    }
+
+    .contact-line {
+      font-size: 8.7pt;
+      color: #374151;
+      line-height: 1.4;
+    }
+
+    .contact-line a {
+      color: #111827;
+      text-decoration: none;
+    }
+
+    .contact-line a:hover {
+      text-decoration: underline;
+    }
+
+    .sep {
+      margin: 0 5px;
+      color: #9ca3af;
+    }
+
+    /* Sections */
+    .resume-section {
+      margin-bottom: 10px;
+    }
+
+    .resume-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-heading {
+      font-size: 9.6pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #000000;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 2.5px;
+      margin-bottom: 6px;
+    }
+
+    .summary-text {
+      color: #1f2937;
+      text-align: left;
+    }
+
+    /* Skills */
+    .skills-list {
+      list-style: none;
+    }
+
+    .skills-list li {
+      margin-bottom: 3px;
+      color: #1f2937;
+    }
+
+    .skills-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .skills-list strong {
+      color: #000000;
+    }
+
+    /* Experience & Projects */
+    .entry {
+      margin-bottom: 7.5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+
+    .entry-title {
+      font-size: 9.6pt;
+      font-weight: 700;
+      color: #000000;
+    }
+
+    .entry-meta {
+      font-size: 8.5pt;
+      color: #4b5563;
+      white-space: nowrap;
+    }
+
+    .entry-meta a {
+      color: #1f2937;
+      text-decoration: none;
+    }
+
+    .entry-sub {
+      font-size: 8.8pt;
+      color: #374151;
+      font-style: italic;
+      margin-bottom: 2.5px;
+    }
+
+    .bullets {
+      margin-left: 15px;
+      color: #1f2937;
+    }
+
+    .bullets li {
+      margin-bottom: 2px;
+    }
+
+    .bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .inline-link {
+      color: #1f2937;
+      text-decoration: none;
+    }
+
+    /* Print / PDF Overrides */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .resume-page {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      a {
+        color: #111827 !important;
+      }
+    }
+
+    @media screen and (max-width: 820px) {
+      .resume-page {
+        width: auto;
+        min-height: auto;
+        margin: 12px;
+        padding: 20px;
+      }
+
+      .toolbar {
+        margin: 12px;
+      }
+
+      .entry-header {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .entry-meta {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar" role="region" aria-label="Resume actions">
+    <div class="toolbar-left">
+      <strong>Alamsyah — Resume</strong>
+      <span class="toolbar-badge">ATS-Friendly Format</span>
+    </div>
+    <div class="toolbar-actions">
+      <a href="index.html" class="tb-btn">← Back to Portfolio</a>
+      <button type="button" class="tb-btn" onclick="window.print()">Print / Save PDF</button>
+      <a href="Alamsyah-ATS-Resume.pdf" download="Alamsyah-ATS-Resume.pdf" class="tb-btn primary">Download PDF</a>
+    </div>
+  </div>
+
+  <main class="resume-page">
+    <!-- Header -->
+    <header class="resume-header">
+      <h1 class="resume-name">ALAMSYAH</h1>
+      <p class="resume-headline">Project Manager &amp; Fullstack Developer | Flutter &amp; AI Enthusiast</p>
+      <p class="contact-line">
+        <a href="mailto:muhamad.a.syah31@gmail.com">muhamad.a.syah31@gmail.com</a>
+        <span class="sep">|</span>
+        <a href="https://alamsyahh15.github.io/alamsyahh15">alamsyahh15.github.io/alamsyahh15</a>
+        <span class="sep">|</span>
+        <a href="https://github.com/alamsyahh15">github.com/alamsyahh15</a>
+        <span class="sep">|</span>
+        <a href="https://medium.com/@alamsyah15/">medium.com/@alamsyah15</a>
+      </p>
+    </header>
+
+    <!-- Professional Summary -->
+    <section class="resume-section">
+      <h2 class="section-heading">Professional Summary</h2>
+      <p class="summary-text">
+        Product-driven Project Manager and Fullstack Developer passionate about building scalable digital products, cross-platform mobile applications, and business-driven technology solutions. Experienced working across the full product development lifecycle — from product planning, roadmapping, and system architecture to web and mobile engineering, AI integration, and production deployment.
+      </p>
+    </section>
+
+    <!-- Technical Skills & Core Competencies -->
+    <section class="resume-section">
+      <h2 class="section-heading">Technical Skills &amp; Core Competencies</h2>
+      <ul class="skills-list">
+        <li><strong>Mobile Development:</strong> Flutter (Android &amp; iOS), Kotlin, Cross-Platform Mobile Engineering, App Store &amp; Google Play Delivery</li>
+        <li><strong>Frontend Development:</strong> React.js, TypeScript, Responsive Web Design, Reusable UI Component Architecture</li>
+        <li><strong>Backend Development:</strong> Node.js, Laravel, CodeIgniter, System Architecture, E-Commerce Platform Engineering</li>
+        <li><strong>AI &amp; Product Leadership:</strong> Artificial Intelligence, Google Gemini API Integration, AI Automation &amp; Chatbots, Project Management, Product Development Lifecycle, End-to-End Deployment</li>
+      </ul>
+    </section>
+
+    <!-- Professional Experience & Roles -->
+    <section class="resume-section">
+      <h2 class="section-heading">Professional Experience &amp; Roles</h2>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Team Member — Nucleus UI</h3>
+          <span class="entry-meta"><a href="https://www.nucleus-ui.com/">nucleus-ui.com</a></span>
+        </div>
+        <ul class="bullets">
+          <li>Contribute to modern design systems, reusable component architecture, and developer-friendly product tooling with Nucleus UI.</li>
+          <li>Collaborate on consistent interface patterns and scalable UI engineering foundations to streamline product development workflows.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Partnership Mobile Engineer — Studioalva</h3>
+          <span class="entry-meta"><a href="https://studioalva.co/">studioalva.co</a></span>
+        </div>
+        <ul class="bullets">
+          <li>Partner with Studioalva to engineer cross-platform mobile applications for Android and iOS using Flutter and modern mobile practices.</li>
+          <li>Deliver responsive, maintainable, and scalable mobile user experiences aligned with client business objectives.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Fullstack Developer — Freelance</h3>
+          <span class="entry-meta">Independent</span>
+        </div>
+        <ul class="bullets">
+          <li>Partner with businesses and founders to plan, architect, build, and deploy end-to-end web, mobile, and e-commerce solutions.</li>
+          <li>Manage full product development lifecycle execution — aligning roadmaps, milestones, system architecture, and production releases.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="resume-section">
+      <h2 class="section-heading">Featured Projects</h2>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">MedusaBlox — Roblox Store</h3>
+          <span class="entry-meta">Web E-Commerce | Actively Maintained | <a href="https://medusablox.com">medusablox.com</a></span>
+        </div>
+        <ul class="bullets">
+          <li>Built and actively maintain an e-commerce platform specializing in Roblox Robux transactions, supporting digital product sales and community-driven business operations.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Nakedpress — Detox Juice E-Commerce</h3>
+          <span class="entry-meta">Web &amp; Cross-Platform Mobile (iOS / Android) | Actively Maintained | <a href="https://nakedpress.co">nakedpress.co</a></span>
+        </div>
+        <ul class="bullets">
+          <li>Developed and actively maintain an e-commerce platform for detox juice products backed by cross-platform mobile applications published on Google Play Store and Apple App Store to provide a seamless shopping experience.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Minuman.com — Beverage E-Commerce</h3>
+          <span class="entry-meta">Web &amp; Cross-Platform Mobile (iOS / Android) | Actively Maintained | <a href="https://minuman.com">minuman.com</a></span>
+        </div>
+        <ul class="bullets">
+          <li>Built and actively maintain a beverage e-commerce platform delivering integrated web and cross-platform Android &amp; iOS mobile shopping experiences on Google Play Store and Apple App Store.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- AI & Development Experiments -->
+    <section class="resume-section">
+      <h2 class="section-heading">AI &amp; Development Experiments</h2>
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">AI Chatbot Optimization — Google Gemini Model + Discord</h3>
+          <span class="entry-meta">Demo: <a href="https://youtu.be/8cgXI85lH3w">youtu.be/8cgXI85lH3w</a></span>
+        </div>
+        <ul class="bullets">
+          <li>Designed and implemented an AI-powered Discord chatbot experiment leveraging Google's Gemini model to optimize conversational quality, response relevance, and automated interaction workflows.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Technical Writing & Open Source -->
+    <section class="resume-section">
+      <h2 class="section-heading">Technical Writing &amp; Open Source</h2>
+      <ul class="bullets">
+        <li><strong>Medium Technical Blog (<a class="inline-link" href="https://medium.com/@alamsyah15/">medium.com/@alamsyah15</a>):</strong> Author articles covering software engineering, Flutter mobile development, project management workflows, and practical AI integration.</li>
+        <li><strong>GitHub Open Source (<a class="inline-link" href="https://github.com/alamsyahh15">github.com/alamsyahh15</a>):</strong> Active contributor sharing engineering projects, architecture experiments, and development work.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
